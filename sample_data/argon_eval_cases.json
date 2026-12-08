@@ -1,0 +1,36 @@
+{
+  "cases": [
+    {
+      "query_id": "EVAL-CZ-A-01",
+      "bucket": "cz_bay_a_nominal",
+      "predicted_ids": ["DEWAR-AR-103", "DEWAR-AR-101", "DEWAR-AR-106", "DEWAR-AR-102"],
+      "relevant_ids": ["DEWAR-AR-101", "DEWAR-AR-103"],
+      "relevance_grades": {"DEWAR-AR-103": 2.0, "DEWAR-AR-101": 1.0}
+    },
+    {
+      "query_id": "EVAL-CZ-B-02",
+      "bucket": "cz_bay_b_nominal",
+      "predicted_ids": ["DEWAR-AR-106", "DEWAR-AR-103"],
+      "relevant_ids": ["DEWAR-AR-103"],
+      "relevance_grades": {"DEWAR-AR-103": 2.0}
+    },
+    {
+      "query_id": "EVAL-EMPTY-PRED-03",
+      "bucket": "empty_prediction_slice",
+      "predicted_ids": [],
+      "relevant_ids": ["DEWAR-AR-101"]
+    },
+    {
+      "query_id": "EVAL-EMPTY-REL-04",
+      "bucket": "all_negative_quarantined",
+      "predicted_ids": ["DEWAR-AR-101", "DEWAR-AR-102"],
+      "relevant_ids": []
+    },
+    {
+      "query_id": "EVAL-EMPTY-REL-05",
+      "bucket": "all_negative_quarantined",
+      "predicted_ids": [],
+      "relevant_ids": []
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "eval_time_utc": "2026-12-06T08:00:00Z",
+  "tanks": [
+    {
+      "tank_id": "DEWAR-DIRTY-EXP",
+      "grade": "6N",
+      "o2_ppm": 0.25,
+      "n2_ppm": 0.60,
+      "h2o_ppm": 0.30,
+      "pressure_mpa": 1.65,
+      "jacket_vacuum_pa": 0.09,
+      "volume_m3": "10.0",
+      "boiloff_rate_pct_day": 0.17,
+      "route_distance_km": 0.9,
+      "home_bay": "CZ-Bay-A",
+      "inspections": [
+        {
+          "cert_id": "CERT-BOUNDARY-END",
+          "valid_from_utc": "2026-01-01T00:00:00Z",
+          "valid_until_utc": "2026-12-06T16:00:00+08:00"
+        }
+      ]
+    },
+    {
+      "tank_id": "DEWAR-DIRTY-OVL",
+      "grade": "6N",
+      "o2_ppm": 0.20,
+      "n2_ppm": 0.55,
+      "h2o_ppm": 0.25,
+      "pressure_mpa": 1.70,
+      "jacket_vacuum_pa": 0.08,
+      "volume_m3": "12.0",
+      "boiloff_rate_pct_day": 0.15,
+      "route_distance_km": 1.1,
+      "home_bay": "CZ-Bay-B",
+      "inspections": [
+        {
+          "cert_id": "CERT-OVL-1",
+          "valid_from_utc": "2026-01-01T00:00:00Z",
+          "valid_until_utc": "2027-01-01T00:00:00Z"
+        },
+        {
+          "cert_id": "CERT-OVL-2",
+          "valid_from_utc": "2026-11-15T08:00:00+08:00",
+          "valid_until_utc": "2027-05-01T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "tank_id": "DEWAR-DIRTY-IMP",
+      "grade": "5N",
+      "o2_ppm": 1.45,
+      "n2_ppm": 2.90,
+      "h2o_ppm": 1.30,
+      "pressure_mpa": 1.60,
+      "jacket_vacuum_pa": 2.40,
+      "volume_m3": "9.0",
+      "boiloff_rate_pct_day": 0.38,
+      "route_distance_km": 0.7,
+      "home_bay": "CZ-Bay-A",
+      "inspections": [
+        {
+          "cert_id": "CERT-IMP-OK",
+          "valid_from_utc": "2026-06-01T00:00:00Z",
+          "valid_until_utc": "2027-06-01T00:00:00Z"
+        }
+      ]
+    }
+  ]
+}

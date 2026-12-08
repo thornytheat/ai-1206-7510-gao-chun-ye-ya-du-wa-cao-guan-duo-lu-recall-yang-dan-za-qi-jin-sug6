@@ -1,0 +1,20 @@
+{
+  "version_seq": 1,
+  "version_label": "2026.12-cz-baseline",
+  "max_o2_ppm": 0.8,
+  "max_n2_ppm": 2.0,
+  "max_h2o_ppm": 1.0,
+  "max_jacket_vacuum_pa": 1.5,
+  "min_pressure_mpa": 0.6,
+  "max_pressure_mpa": 2.8,
+  "min_propensity": 0.15,
+  "rrf_k": 60,
+  "channel_weights": {
+    "purity": 0.45,
+    "route": 0.30,
+    "boiloff": 0.25
+  },
+  "temperature": 1.0,
+  "updated_by": "plant-safety-board",
+  "updated_at_utc": "2026-12-01T00:00:00Z"
+}

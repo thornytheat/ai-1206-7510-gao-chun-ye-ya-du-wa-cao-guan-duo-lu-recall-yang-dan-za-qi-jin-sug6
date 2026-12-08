@@ -1,0 +1,206 @@
+{
+  "tanks": [
+    {
+      "tank_id": "DEWAR-AR-101",
+      "serial_no": "PV-2025-101",
+      "grade": "6N",
+      "o2_ppm": 0.22,
+      "n2_ppm": 0.65,
+      "h2o_ppm": 0.30,
+      "pressure_mpa": 1.65,
+      "jacket_vacuum_pa": 0.08,
+      "volume_m3": "12.5",
+      "boiloff_rate_pct_day": 0.18,
+      "route_distance_km": 1.2,
+      "home_bay": "CZ-Bay-A",
+      "historical_slot": 4,
+      "exposure_propensity": 0.28,
+      "historical_ctr": 0.86,
+      "inspections": [
+        {
+          "cert_id": "INSP-101-A",
+          "valid_from_utc": "2026-01-01T00:00:00Z",
+          "valid_until_utc": "2027-01-01T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "tank_id": "DEWAR-AR-102",
+      "serial_no": "PV-2025-102",
+      "grade": "5.5N",
+      "o2_ppm": 0.35,
+      "n2_ppm": 0.90,
+      "h2o_ppm": 0.45,
+      "pressure_mpa": 1.55,
+      "jacket_vacuum_pa": 0.15,
+      "volume_m3": "10.0",
+      "boiloff_rate_pct_day": 0.22,
+      "route_distance_km": 0.8,
+      "home_bay": "CZ-Bay-A",
+      "historical_slot": 1,
+      "exposure_propensity": 0.92,
+      "historical_ctr": 0.72,
+      "inspections": [
+        {
+          "cert_id": "INSP-102-A",
+          "valid_from_utc": "2026-06-01T00:00:00+08:00",
+          "valid_until_utc": "2027-06-01T00:00:00+08:00"
+        }
+      ]
+    },
+    {
+      "tank_id": "DEWAR-AR-103",
+      "serial_no": "PV-2025-103",
+      "grade": "6N",
+      "o2_ppm": 0.18,
+      "n2_ppm": 0.50,
+      "h2o_ppm": 0.25,
+      "pressure_mpa": 1.80,
+      "jacket_vacuum_pa": 0.05,
+      "volume_m3": "15.0",
+      "boiloff_rate_pct_day": 0.14,
+      "route_distance_km": 1.9,
+      "home_bay": "CZ-Bay-B",
+      "historical_slot": 6,
+      "exposure_propensity": 0.20,
+      "historical_ctr": 0.91,
+      "inspections": [
+        {
+          "cert_id": "INSP-103-A",
+          "valid_from_utc": "2026-03-15T00:00:00Z",
+          "valid_until_utc": "2027-03-15T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "tank_id": "DEWAR-AR-104",
+      "serial_no": "PV-2024-104",
+      "grade": "5N",
+      "o2_ppm": 1.35,
+      "n2_ppm": 1.40,
+      "h2o_ppm": 0.60,
+      "pressure_mpa": 1.50,
+      "jacket_vacuum_pa": 0.30,
+      "volume_m3": "8.0",
+      "boiloff_rate_pct_day": 0.31,
+      "route_distance_km": 0.6,
+      "home_bay": "CZ-Bay-A",
+      "historical_slot": 2,
+      "exposure_propensity": 0.80,
+      "historical_ctr": 0.54,
+      "inspections": [
+        {
+          "cert_id": "INSP-104-A",
+          "valid_from_utc": "2026-02-01T00:00:00Z",
+          "valid_until_utc": "2027-02-01T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "tank_id": "DEWAR-AR-105",
+      "serial_no": "PV-2024-105",
+      "grade": "5.5N",
+      "o2_ppm": 0.42,
+      "n2_ppm": 1.15,
+      "h2o_ppm": 0.55,
+      "pressure_mpa": 1.60,
+      "jacket_vacuum_pa": 0.22,
+      "volume_m3": "9.5",
+      "boiloff_rate_pct_day": 0.25,
+      "route_distance_km": 1.1,
+      "home_bay": "CZ-Bay-B",
+      "historical_slot": 3,
+      "exposure_propensity": 0.65,
+      "historical_ctr": 0.68,
+      "inspections": [
+        {
+          "cert_id": "INSP-105-OLD",
+          "valid_from_utc": "2025-01-01T00:00:00Z",
+          "valid_until_utc": "2026-10-01T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "tank_id": "DEWAR-AR-106",
+      "serial_no": "PV-2025-106",
+      "grade": "6N",
+      "o2_ppm": 0.28,
+      "n2_ppm": 0.72,
+      "h2o_ppm": 0.38,
+      "pressure_mpa": 1.72,
+      "jacket_vacuum_pa": 0.11,
+      "volume_m3": "11.0",
+      "boiloff_rate_pct_day": 0.19,
+      "route_distance_km": 2.4,
+      "home_bay": "CZ-Bay-C",
+      "historical_slot": 5,
+      "exposure_propensity": 0.34,
+      "historical_ctr": 0.82,
+      "inspections": [
+        {
+          "cert_id": "INSP-106-A",
+          "valid_from_utc": "2026-04-01T00:00:00Z",
+          "valid_until_utc": "2027-04-01T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "tank_id": "DEWAR-AR-107",
+      "serial_no": "PV-2025-107",
+      "grade": "5.5N",
+      "o2_ppm": 0.48,
+      "n2_ppm": 2.45,
+      "h2o_ppm": 0.50,
+      "pressure_mpa": 1.62,
+      "jacket_vacuum_pa": 0.18,
+      "volume_m3": "10.5",
+      "boiloff_rate_pct_day": 0.24,
+      "route_distance_km": 1.4,
+      "home_bay": "CZ-Bay-C",
+      "historical_slot": 3,
+      "exposure_propensity": 0.55,
+      "historical_ctr": 0.61,
+      "inspections": [
+        {
+          "cert_id": "INSP-107-A",
+          "valid_from_utc": "2026-05-01T00:00:00Z",
+          "valid_until_utc": "2027-05-01T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "tank_id": "DEWAR-AR-108",
+      "serial_no": "PV-2025-108",
+      "grade": "6N",
+      "o2_ppm": 0.30,
+      "n2_ppm": 0.85,
+      "h2o_ppm": 0.40,
+      "pressure_mpa": 1.68,
+      "jacket_vacuum_pa": 0.12,
+      "volume_m3": "13.0",
+      "boiloff_rate_pct_day": 0.16,
+      "route_distance_km": 1.5,
+      "home_bay": "CZ-Bay-A",
+      "historical_slot": 7,
+      "exposure_propensity": 0.18,
+      "historical_ctr": 0.88,
+      "inspections": [
+        {
+          "cert_id": "INSP-108-A",
+          "valid_from_utc": "2026-01-01T00:00:00Z",
+          "valid_until_utc": "2026-12-31T00:00:00Z"
+        },
+        {
+          "cert_id": "INSP-108-B",
+          "valid_from_utc": "2026-11-01T00:00:00Z",
+          "valid_until_utc": "2027-06-01T00:00:00Z"
+        }
+      ]
+    }
+  ],
+  "bays": [
+    {"bay_id": "CZ-Bay-A", "demand_weight": "0.5", "min_slots": 1, "max_slots": 5},
+    {"bay_id": "CZ-Bay-B", "demand_weight": "0.3", "min_slots": 1, "max_slots": 4},
+    {"bay_id": "CZ-Bay-C", "demand_weight": "0.2", "min_slots": 0, "max_slots": 4}
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "requests": [
+    {
+      "req_id": "REQ-DIRTY-01",
+      "query": "\ufeff\u200b６Ｎ液氩 O2<=500ppb N2\u200c<=1.2ppm H2O<=800ppb 16bar CZ-Bay-A",
+      "notes": "UTF-8 BOM + zero-width joiners + fullwidth grade + ppb & bar units"
+    },
+    {
+      "req_id": "REQ-DIRTY-02",
+      "query": "5.5N argon O2:0.00008% N2:1800ppb H2O:0.9ppm 1650kPa CZ_Bay_B VOL>=8m3",
+      "notes": "Percent O2 + ppb N2 + kPa pressure + underscore bay separator"
+    },
+    {
+      "req_id": "REQ-DIRTY-03",
+      "query": "6N 液氩充装 O2≤0.4ppm N2≤1.0ppm H2O≤0.6ppm 232psi CZ-Bay-C",
+      "notes": "Unicode <= symbols + psi pressure"
+    }
+  ]
+}

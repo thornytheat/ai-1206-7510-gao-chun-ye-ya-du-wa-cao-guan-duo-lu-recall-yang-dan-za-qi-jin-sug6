@@ -1,0 +1,19 @@
+[build-system]
+requires = []
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cryo-argon-recall"
+version = "0.1.0"
+description = "Photovoltaic monocrystalline plant cryogenic liquid argon Dewar multi-channel recall and impurity/inspection quarantine dispatch engine."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+cryo-argon-cli = "cryo_argon_recall.cli:main"
+cryo-argon-server = "cryo_argon_recall.server:main"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
