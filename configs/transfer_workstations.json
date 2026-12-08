@@ -1,0 +1,38 @@
+{
+  "basis_version": "WS-CZ-2026.11",
+  "updated_at_utc": "2026-11-20T00:00:00Z",
+  "owner": "plant-process-engineering",
+  "description": "炉区供氩工位接入依据：槽罐在目标工位完成接驳时，其工作压力必须落在工位入口调压阀与低温快速接头允许窗口（闭区间）内。工艺单压力目标仅用于精排贴近度排序，不得当作唯一准入卡点；也不得放宽到全厂政策安全带，否则炉区入口可能无法可靠接入。",
+  "workstations": [
+    {
+      "workstation_id": "WS-CZA-A1",
+      "bay_id": "CZ-Bay-A",
+      "name": "CZ-Bay-A 单晶拉晶炉供氩工位 A1",
+      "inlet_pressure_min_mpa": 1.45,
+      "inlet_pressure_max_mpa": 1.80,
+      "process_target_pressure_mpa": 1.60,
+      "coupler_spec": "DN25 低温快速接头 + 入口调压阀组",
+      "basis_ref": "CZ-ARGON-WS-CZA-A1-2026.11"
+    },
+    {
+      "workstation_id": "WS-CZB-B1",
+      "bay_id": "CZ-Bay-B",
+      "name": "CZ-Bay-B 单晶拉晶炉供氩工位 B1",
+      "inlet_pressure_min_mpa": 1.45,
+      "inlet_pressure_max_mpa": 1.95,
+      "process_target_pressure_mpa": 1.60,
+      "coupler_spec": "DN25 低温快速接头 + 入口调压阀组",
+      "basis_ref": "CZ-ARGON-WS-CZB-B1-2026.11"
+    },
+    {
+      "workstation_id": "WS-CZC-C1",
+      "bay_id": "CZ-Bay-C",
+      "name": "CZ-Bay-C 单晶拉晶炉供氩工位 C1",
+      "inlet_pressure_min_mpa": 1.40,
+      "inlet_pressure_max_mpa": 1.90,
+      "process_target_pressure_mpa": 1.60,
+      "coupler_spec": "DN25 低温快速接头 + 入口调压阀组",
+      "basis_ref": "CZ-ARGON-WS-CZC-C1-2026.11"
+    }
+  ]
+}

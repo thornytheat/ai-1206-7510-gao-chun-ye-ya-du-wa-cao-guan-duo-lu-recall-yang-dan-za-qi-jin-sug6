@@ -13,6 +13,14 @@ from .argon_policy_vault import PolicyVaultError
 from .argon_req_lexer import ReqLexerError
 from .permit_wal_db import StalePolicyVersionError
 from .pipeline import CryoArgonOrchestrator, default_repo_root
+from .transfer_desk import (
+    TransferDeskError,
+    TransferDeskService,
+    TransferOrder,
+    WorkstationRegistry,
+    load_transfer_manifest,
+    write_bundle_artifacts,
+)
 from .vapor_ips_ranker import (
     BatchScoreItem,
     decimal_logsumexp_oracle,
@@ -121,6 +129,86 @@ def _cmd_recall(args: argparse.Namespace) -> int:
         orch.close()
 
 
+def _cmd_transfer_roster(args: argparse.Namespace) -> int:
+    """Liquid-argon transfer entry: adjudicate order(s) into a shippable roster."""
+    root = default_repo_root()
+    try:
+        desk = TransferDeskService()
+
+        if args.manifest:
+            manifest_path = Path(args.manifest)
+            bundle = load_transfer_manifest(manifest_path, repo_root=root)
+            bundle_result = desk.adjudicate_bundle(bundle, concurrency=not args.sequential)
+            out_dir = Path(args.out_dir) if args.out_dir else (root / "output")
+            artifacts = write_bundle_artifacts(bundle_result, out_dir)
+            summary_orders = []
+            for result in bundle_result.results:
+                summary_orders.append(
+                    {
+                        "order_id": result.order_id,
+                        "primary": result.primary,
+                        "target_bay": result.target_bay,
+                        "material_fingerprint": result.material_fingerprint,
+                        "roster_ids": result.roster_ids(),
+                        "banned_ids": result.banned_ids(),
+                    }
+                )
+            return _emit_json(
+                {
+                    "command": "transfer-roster",
+                    "ok": True,
+                    "bundle_id": bundle_result.bundle_id,
+                    "concurrency_mode": bundle_result.concurrency_mode,
+                    "orders": summary_orders,
+                    "artifacts": artifacts,
+                }
+            )
+
+        if args.order:
+            order_raw = json.loads(Path(args.order).read_text(encoding="utf-8-sig"))
+            if args.workstations:
+                registry = WorkstationRegistry.from_config_file(args.workstations)
+            else:
+                registry = WorkstationRegistry.from_config_file(
+                    root / "configs" / "transfer_workstations.json"
+                )
+            order = TransferOrder.from_dict(order_raw)
+            result = desk.adjudicate_order(order, registry)
+            if args.output:
+                out_path = Path(args.output)
+                out_path.parent.mkdir(parents=True, exist_ok=True)
+                out_path.write_text(
+                    json.dumps(result.to_dict(), indent=2, ensure_ascii=False) + "\n",
+                    encoding="utf-8",
+                )
+            return _emit_json(
+                {
+                    "command": "transfer-roster",
+                    "ok": True,
+                    "order_id": result.order_id,
+                    "material_fingerprint": result.material_fingerprint,
+                    "roster_ids": result.roster_ids(),
+                    "banned_ids": result.banned_ids(),
+                    "result": result.to_dict(),
+                    "output": str(args.output) if args.output else None,
+                }
+            )
+
+        return _emit_json(
+            {
+                "command": "transfer-roster",
+                "ok": False,
+                "error": {"code": "MISSING_INPUT", "message": "provide --manifest or --order"},
+            },
+            2,
+        )
+    except TransferDeskError as exc:
+        return _emit_json(
+            {"command": "transfer-roster", "ok": False, "error": {"code": exc.code, "message": str(exc)}},
+            2,
+        )
+
+
 def _cmd_policy(args: argparse.Namespace) -> int:
     orch = CryoArgonOrchestrator(db_path=args.db)
     try:
@@ -203,6 +291,18 @@ def build_parser() -> argparse.ArgumentParser:
     p_rec.add_argument("--db", default=":memory:")
     p_rec.add_argument("--export-json", default=None)
     p_rec.set_defaults(func=_cmd_recall)
+
+    p_tr = sub.add_parser(
+        "transfer-roster",
+        help="Liquid-argon transfer entry: adjudicate a manifest/order into a shippable roster.",
+    )
+    p_tr.add_argument("--manifest", default=None, help="Transfer bundle JSON (orders + paths).")
+    p_tr.add_argument("--order", default=None, help="Single transfer order JSON.")
+    p_tr.add_argument("--workstations", default=None, help="Workstation connection-basis JSON for --order.")
+    p_tr.add_argument("--out-dir", default=None, help="Directory for roster artifacts (manifest mode).")
+    p_tr.add_argument("--output", default=None, help="Output JSON path for a single --order.")
+    p_tr.add_argument("--sequential", action="store_true", help="Adjudicate bundle orders sequentially.")
+    p_tr.set_defaults(func=_cmd_transfer_roster)
 
     p_pol = sub.add_parser("policy", help="Inspect, publish, or roll back inspection/impurity policy versions.")
     p_pol.add_argument("--db", default=":memory:")

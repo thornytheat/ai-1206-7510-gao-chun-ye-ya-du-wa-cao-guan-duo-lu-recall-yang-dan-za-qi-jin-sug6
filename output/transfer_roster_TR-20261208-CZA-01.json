@@ -1,0 +1,1072 @@
+{
+  "result_kind": "transfer_roster",
+  "order_id": "TR-20261208-CZA-01",
+  "order_no": "DY-ARGON-20261208-01",
+  "title": "CZ-Bay-A 拉晶复投高纯液氩调拨单（2026-12-08 早班）",
+  "primary": true,
+  "target_bay": "CZ-Bay-A",
+  "workstation_basis": {
+    "workstation_id": "WS-CZA-A1",
+    "bay_id": "CZ-Bay-A",
+    "name": "CZ-Bay-A 单晶拉晶炉供氩工位 A1",
+    "inlet_pressure_min_mpa": 1.45,
+    "inlet_pressure_max_mpa": 1.8,
+    "process_target_pressure_mpa": 1.6,
+    "coupler_spec": "DN25 低温快速接头 + 入口调压阀组",
+    "basis_ref": "CZ-ARGON-WS-CZA-A1-2026.11"
+  },
+  "times": {
+    "acceptance_time_utc": "2026-12-01T08:00:00Z",
+    "adjudication_time_utc": "2026-12-08T08:00:00Z"
+  },
+  "process_requirement": {
+    "raw_query": "6N液氩 O2<=0.5ppm N2<=1.2ppm H2O<=0.8ppm 1.6MPa CZ-Bay-A VOL>=10m3",
+    "required_grade": "6N",
+    "min_volume_m3": 10.0,
+    "target_pressure_mpa": 1.6,
+    "max_o2_ppm": 0.5,
+    "max_n2_ppm": 1.2,
+    "max_h2o_ppm": 0.8,
+    "effective_required_grade": "6N",
+    "grade_explicit_hard_gate": true,
+    "effective_min_volume_m3": 10.0,
+    "volume_explicit_hard_gate": true,
+    "effective_target_pressure_mpa": 1.6,
+    "effective_max_o2_ppm": 0.5,
+    "effective_max_n2_ppm": 1.2,
+    "effective_max_h2o_ppm": 0.8
+  },
+  "material_fingerprint": "23d166a9686c2c19",
+  "policy_config_hash": "67eb32a86acf498bc26f3958662d3d3beffdb689a0a1c848af9efb567a6b369f",
+  "generated_at_utc": "2026-12-08T06:20:48Z",
+  "notes": "",
+  "roster_count": 3,
+  "roster_ids": [
+    "DEWAR-AR-103",
+    "DEWAR-TR-201",
+    "DEWAR-AR-106"
+  ],
+  "roster": [
+    {
+      "roster_rank": 1,
+      "fine_rank": 1,
+      "tank_id": "DEWAR-AR-103",
+      "order_id": "TR-20261208-CZA-01",
+      "material_fingerprint": "23d166a9686c2c19",
+      "grade": "6N",
+      "volume_m3": 15.0,
+      "pressure_mpa": 1.8,
+      "pressure_basis": {
+        "workstation_id": "WS-CZA-A1",
+        "bay_id": "CZ-Bay-A",
+        "basis_ref": "CZ-ARGON-WS-CZA-A1-2026.11",
+        "window_mpa": [
+          1.45,
+          1.8
+        ],
+        "target_pressure_mpa": 1.6,
+        "pressure_mpa": 1.8,
+        "delta_to_target_mpa": 0.2,
+        "margin_to_min_mpa": 0.35,
+        "margin_to_max_mpa": 0.0,
+        "within_connection_window": true
+      },
+      "home_bay": "CZ-Bay-B",
+      "target_bay": "CZ-Bay-A",
+      "cross_bay_transfer": true,
+      "fused_recall_score": 0.87276027,
+      "debiased_score": 1.09577366,
+      "calibrated_prob": 0.46382901,
+      "matched_cert_id": "INSP-103-A",
+      "permit_reason_codes": []
+    },
+    {
+      "roster_rank": 2,
+      "fine_rank": 2,
+      "tank_id": "DEWAR-TR-201",
+      "order_id": "TR-20261208-CZA-01",
+      "material_fingerprint": "23d166a9686c2c19",
+      "grade": "6N",
+      "volume_m3": 12.0,
+      "pressure_mpa": 1.66,
+      "pressure_basis": {
+        "workstation_id": "WS-CZA-A1",
+        "bay_id": "CZ-Bay-A",
+        "basis_ref": "CZ-ARGON-WS-CZA-A1-2026.11",
+        "window_mpa": [
+          1.45,
+          1.8
+        ],
+        "target_pressure_mpa": 1.6,
+        "pressure_mpa": 1.66,
+        "delta_to_target_mpa": 0.06,
+        "margin_to_min_mpa": 0.21,
+        "margin_to_max_mpa": 0.14,
+        "within_connection_window": true
+      },
+      "home_bay": "CZ-Bay-A",
+      "target_bay": "CZ-Bay-A",
+      "cross_bay_transfer": false,
+      "fused_recall_score": 0.84480485,
+      "debiased_score": 0.66821845,
+      "calibrated_prob": 0.30246354,
+      "matched_cert_id": "INSP-TR201-A",
+      "permit_reason_codes": []
+    },
+    {
+      "roster_rank": 3,
+      "fine_rank": 3,
+      "tank_id": "DEWAR-AR-106",
+      "order_id": "TR-20261208-CZA-01",
+      "material_fingerprint": "23d166a9686c2c19",
+      "grade": "6N",
+      "volume_m3": 11.0,
+      "pressure_mpa": 1.72,
+      "pressure_basis": {
+        "workstation_id": "WS-CZA-A1",
+        "bay_id": "CZ-Bay-A",
+        "basis_ref": "CZ-ARGON-WS-CZA-A1-2026.11",
+        "window_mpa": [
+          1.45,
+          1.8
+        ],
+        "target_pressure_mpa": 1.6,
+        "pressure_mpa": 1.72,
+        "delta_to_target_mpa": 0.12,
+        "margin_to_min_mpa": 0.27,
+        "margin_to_max_mpa": 0.08,
+        "within_connection_window": true
+      },
+      "home_bay": "CZ-Bay-C",
+      "target_bay": "CZ-Bay-A",
+      "cross_bay_transfer": true,
+      "fused_recall_score": 0.20131609,
+      "debiased_score": 0.4103278,
+      "calibrated_prob": 0.23370745,
+      "matched_cert_id": "INSP-106-A",
+      "permit_reason_codes": []
+    }
+  ],
+  "banned_ids": [
+    "DEWAR-AR-101",
+    "DEWAR-AR-102",
+    "DEWAR-AR-104",
+    "DEWAR-AR-105",
+    "DEWAR-AR-107",
+    "DEWAR-AR-108",
+    "DEWAR-TR-202",
+    "DEWAR-TR-203",
+    "DEWAR-TR-204"
+  ],
+  "adjudications": [
+    {
+      "tank_id": "DEWAR-AR-101",
+      "order_id": "TR-20261208-CZA-01",
+      "material_fingerprint": "23d166a9686c2c19",
+      "grade": "6N",
+      "volume_m3": 12.5,
+      "pressure_mpa": 1.65,
+      "home_bay": "CZ-Bay-A",
+      "pressure_basis": {
+        "workstation_id": "WS-CZA-A1",
+        "bay_id": "CZ-Bay-A",
+        "basis_ref": "CZ-ARGON-WS-CZA-A1-2026.11",
+        "window_mpa": [
+          1.45,
+          1.8
+        ],
+        "target_pressure_mpa": 1.6,
+        "pressure_mpa": 1.65,
+        "delta_to_target_mpa": 0.05,
+        "margin_to_min_mpa": 0.2,
+        "margin_to_max_mpa": 0.15,
+        "within_connection_window": true
+      },
+      "hard_reason_codes": [],
+      "gate_current": {
+        "tank_id": "DEWAR-AR-101",
+        "allowed": true,
+        "status": "PERMITTED",
+        "reason_codes": [],
+        "matched_cert_id": "INSP-101-A",
+        "eval_utc": "2026-12-08T08:00:00Z",
+        "config_hash": "67eb32a86acf498bc26f3958662d3d3beffdb689a0a1c848af9efb567a6b369f",
+        "overlap_pairs": [],
+        "cache_hit": false
+      },
+      "current_allowed": false,
+      "current_reason_codes": [
+        "CERTIFICATE_REVOKED"
+      ],
+      "acceptance_recheck": {
+        "at_utc": "2026-12-01T08:00:00Z",
+        "baseline_gate_verdict": {
+          "tank_id": "DEWAR-AR-101",
+          "allowed": true,
+          "status": "PERMITTED",
+          "reason_codes": [],
+          "matched_cert_id": "INSP-101-A",
+          "eval_utc": "2026-12-01T08:00:00Z",
+          "config_hash": "67eb32a86acf498bc26f3958662d3d3beffdb689a0a1c848af9efb567a6b369f",
+          "overlap_pairs": [],
+          "cache_hit": false
+        },
+        "revocation_overlay": [
+          {
+            "revocation_id": "REV-20261207-INSP101A",
+            "cert_id": "INSP-101-A",
+            "tank_id": "DEWAR-AR-101",
+            "effective_from_utc": "2026-12-05T00:00:00Z",
+            "received_at_utc": "2026-12-07T14:20:00Z",
+            "authority": "市特种设备检验检测院",
+            "reason": "INSP-101-A 年检结论所依据的铭牌参数与实物不符，撤回该压力容器检验合格凭证",
+            "arrival_note": "撤回记录晚于原验收时点(2026-12-01)补录到调拨资料包；生效后复查原验收时点同样禁发",
+            "effective_at_adjudication": true,
+            "late_relative_to_acceptance": true
+          }
+        ],
+        "allowed": false,
+        "reason_codes": [
+          "CERTIFICATE_REVOKED"
+        ],
+        "retroactive_revocation_applied": true
+      },
+      "revocation_records": [
+        {
+          "revocation_id": "REV-20261207-INSP101A",
+          "cert_id": "INSP-101-A",
+          "tank_id": "DEWAR-AR-101",
+          "effective_from_utc": "2026-12-05T00:00:00Z",
+          "received_at_utc": "2026-12-07T14:20:00Z",
+          "authority": "市特种设备检验检测院",
+          "reason": "INSP-101-A 年检结论所依据的铭牌参数与实物不符，撤回该压力容器检验合格凭证",
+          "arrival_note": "撤回记录晚于原验收时点(2026-12-01)补录到调拨资料包；生效后复查原验收时点同样禁发",
+          "effective_at_adjudication": true,
+          "late_relative_to_acceptance": true
+        }
+      ],
+      "eligible_for_fine_schedule": false,
+      "exclusion_reason_codes": [
+        "CERTIFICATE_REVOKED"
+      ],
+      "fused_recall_score": null,
+      "debiased_score": null,
+      "calibrated_prob": null,
+      "fine_rank": null,
+      "roster_rank": null,
+      "selected_for_roster": false
+    },
+    {
+      "tank_id": "DEWAR-AR-102",
+      "order_id": "TR-20261208-CZA-01",
+      "material_fingerprint": "23d166a9686c2c19",
+      "grade": "5.5N",
+      "volume_m3": 10.0,
+      "pressure_mpa": 1.55,
+      "home_bay": "CZ-Bay-A",
+      "pressure_basis": {
+        "workstation_id": "WS-CZA-A1",
+        "bay_id": "CZ-Bay-A",
+        "basis_ref": "CZ-ARGON-WS-CZA-A1-2026.11",
+        "window_mpa": [
+          1.45,
+          1.8
+        ],
+        "target_pressure_mpa": 1.6,
+        "pressure_mpa": 1.55,
+        "delta_to_target_mpa": -0.05,
+        "margin_to_min_mpa": 0.1,
+        "margin_to_max_mpa": 0.25,
+        "within_connection_window": true
+      },
+      "hard_reason_codes": [
+        "ORDER_GRADE_REQUIREMENT_NOT_MET"
+      ],
+      "gate_current": {
+        "tank_id": "DEWAR-AR-102",
+        "allowed": true,
+        "status": "PERMITTED",
+        "reason_codes": [],
+        "matched_cert_id": "INSP-102-A",
+        "eval_utc": "2026-12-08T08:00:00Z",
+        "config_hash": "67eb32a86acf498bc26f3958662d3d3beffdb689a0a1c848af9efb567a6b369f",
+        "overlap_pairs": [],
+        "cache_hit": false
+      },
+      "current_allowed": false,
+      "current_reason_codes": [
+        "ORDER_GRADE_REQUIREMENT_NOT_MET"
+      ],
+      "acceptance_recheck": {
+        "at_utc": "2026-12-01T08:00:00Z",
+        "baseline_gate_verdict": {
+          "tank_id": "DEWAR-AR-102",
+          "allowed": true,
+          "status": "PERMITTED",
+          "reason_codes": [],
+          "matched_cert_id": "INSP-102-A",
+          "eval_utc": "2026-12-01T08:00:00Z",
+          "config_hash": "67eb32a86acf498bc26f3958662d3d3beffdb689a0a1c848af9efb567a6b369f",
+          "overlap_pairs": [],
+          "cache_hit": false
+        },
+        "revocation_overlay": [],
+        "allowed": true,
+        "reason_codes": [],
+        "retroactive_revocation_applied": false
+      },
+      "revocation_records": [],
+      "eligible_for_fine_schedule": false,
+      "exclusion_reason_codes": [
+        "ORDER_GRADE_REQUIREMENT_NOT_MET"
+      ],
+      "fused_recall_score": null,
+      "debiased_score": null,
+      "calibrated_prob": null,
+      "fine_rank": null,
+      "roster_rank": null,
+      "selected_for_roster": false
+    },
+    {
+      "tank_id": "DEWAR-AR-103",
+      "order_id": "TR-20261208-CZA-01",
+      "material_fingerprint": "23d166a9686c2c19",
+      "grade": "6N",
+      "volume_m3": 15.0,
+      "pressure_mpa": 1.8,
+      "home_bay": "CZ-Bay-B",
+      "pressure_basis": {
+        "workstation_id": "WS-CZA-A1",
+        "bay_id": "CZ-Bay-A",
+        "basis_ref": "CZ-ARGON-WS-CZA-A1-2026.11",
+        "window_mpa": [
+          1.45,
+          1.8
+        ],
+        "target_pressure_mpa": 1.6,
+        "pressure_mpa": 1.8,
+        "delta_to_target_mpa": 0.2,
+        "margin_to_min_mpa": 0.35,
+        "margin_to_max_mpa": 0.0,
+        "within_connection_window": true
+      },
+      "hard_reason_codes": [],
+      "gate_current": {
+        "tank_id": "DEWAR-AR-103",
+        "allowed": true,
+        "status": "PERMITTED",
+        "reason_codes": [],
+        "matched_cert_id": "INSP-103-A",
+        "eval_utc": "2026-12-08T08:00:00Z",
+        "config_hash": "67eb32a86acf498bc26f3958662d3d3beffdb689a0a1c848af9efb567a6b369f",
+        "overlap_pairs": [],
+        "cache_hit": false
+      },
+      "current_allowed": true,
+      "current_reason_codes": [],
+      "acceptance_recheck": {
+        "at_utc": "2026-12-01T08:00:00Z",
+        "baseline_gate_verdict": {
+          "tank_id": "DEWAR-AR-103",
+          "allowed": true,
+          "status": "PERMITTED",
+          "reason_codes": [],
+          "matched_cert_id": "INSP-103-A",
+          "eval_utc": "2026-12-01T08:00:00Z",
+          "config_hash": "67eb32a86acf498bc26f3958662d3d3beffdb689a0a1c848af9efb567a6b369f",
+          "overlap_pairs": [],
+          "cache_hit": false
+        },
+        "revocation_overlay": [],
+        "allowed": true,
+        "reason_codes": [],
+        "retroactive_revocation_applied": false
+      },
+      "revocation_records": [],
+      "eligible_for_fine_schedule": true,
+      "exclusion_reason_codes": [],
+      "fused_recall_score": 0.87276027,
+      "debiased_score": 1.09577366,
+      "calibrated_prob": 0.46382901,
+      "fine_rank": 1,
+      "roster_rank": 1,
+      "selected_for_roster": true
+    },
+    {
+      "tank_id": "DEWAR-AR-104",
+      "order_id": "TR-20261208-CZA-01",
+      "material_fingerprint": "23d166a9686c2c19",
+      "grade": "5N",
+      "volume_m3": 8.0,
+      "pressure_mpa": 1.5,
+      "home_bay": "CZ-Bay-A",
+      "pressure_basis": {
+        "workstation_id": "WS-CZA-A1",
+        "bay_id": "CZ-Bay-A",
+        "basis_ref": "CZ-ARGON-WS-CZA-A1-2026.11",
+        "window_mpa": [
+          1.45,
+          1.8
+        ],
+        "target_pressure_mpa": 1.6,
+        "pressure_mpa": 1.5,
+        "delta_to_target_mpa": -0.1,
+        "margin_to_min_mpa": 0.05,
+        "margin_to_max_mpa": 0.3,
+        "within_connection_window": true
+      },
+      "hard_reason_codes": [
+        "ORDER_GRADE_REQUIREMENT_NOT_MET",
+        "ORDER_MIN_VOLUME_NOT_MET"
+      ],
+      "gate_current": {
+        "tank_id": "DEWAR-AR-104",
+        "allowed": false,
+        "status": "QUARANTINED",
+        "reason_codes": [
+          "IMPURITY_O2_EXCEEDED",
+          "IMPURITY_N2_EXCEEDED"
+        ],
+        "matched_cert_id": "INSP-104-A",
+        "eval_utc": "2026-12-08T08:00:00Z",
+        "config_hash": "67eb32a86acf498bc26f3958662d3d3beffdb689a0a1c848af9efb567a6b369f",
+        "overlap_pairs": [],
+        "cache_hit": false
+      },
+      "current_allowed": false,
+      "current_reason_codes": [
+        "ORDER_GRADE_REQUIREMENT_NOT_MET",
+        "ORDER_MIN_VOLUME_NOT_MET",
+        "IMPURITY_O2_EXCEEDED",
+        "IMPURITY_N2_EXCEEDED"
+      ],
+      "acceptance_recheck": {
+        "at_utc": "2026-12-01T08:00:00Z",
+        "baseline_gate_verdict": {
+          "tank_id": "DEWAR-AR-104",
+          "allowed": false,
+          "status": "QUARANTINED",
+          "reason_codes": [
+            "IMPURITY_O2_EXCEEDED",
+            "IMPURITY_N2_EXCEEDED"
+          ],
+          "matched_cert_id": "INSP-104-A",
+          "eval_utc": "2026-12-01T08:00:00Z",
+          "config_hash": "67eb32a86acf498bc26f3958662d3d3beffdb689a0a1c848af9efb567a6b369f",
+          "overlap_pairs": [],
+          "cache_hit": false
+        },
+        "revocation_overlay": [],
+        "allowed": false,
+        "reason_codes": [
+          "IMPURITY_O2_EXCEEDED",
+          "IMPURITY_N2_EXCEEDED"
+        ],
+        "retroactive_revocation_applied": false
+      },
+      "revocation_records": [],
+      "eligible_for_fine_schedule": false,
+      "exclusion_reason_codes": [
+        "ORDER_GRADE_REQUIREMENT_NOT_MET",
+        "ORDER_MIN_VOLUME_NOT_MET",
+        "IMPURITY_O2_EXCEEDED",
+        "IMPURITY_N2_EXCEEDED"
+      ],
+      "fused_recall_score": null,
+      "debiased_score": null,
+      "calibrated_prob": null,
+      "fine_rank": null,
+      "roster_rank": null,
+      "selected_for_roster": false
+    },
+    {
+      "tank_id": "DEWAR-AR-105",
+      "order_id": "TR-20261208-CZA-01",
+      "material_fingerprint": "23d166a9686c2c19",
+      "grade": "5.5N",
+      "volume_m3": 9.5,
+      "pressure_mpa": 1.6,
+      "home_bay": "CZ-Bay-B",
+      "pressure_basis": {
+        "workstation_id": "WS-CZA-A1",
+        "bay_id": "CZ-Bay-A",
+        "basis_ref": "CZ-ARGON-WS-CZA-A1-2026.11",
+        "window_mpa": [
+          1.45,
+          1.8
+        ],
+        "target_pressure_mpa": 1.6,
+        "pressure_mpa": 1.6,
+        "delta_to_target_mpa": 0.0,
+        "margin_to_min_mpa": 0.15,
+        "margin_to_max_mpa": 0.2,
+        "within_connection_window": true
+      },
+      "hard_reason_codes": [
+        "ORDER_GRADE_REQUIREMENT_NOT_MET",
+        "ORDER_MIN_VOLUME_NOT_MET"
+      ],
+      "gate_current": {
+        "tank_id": "DEWAR-AR-105",
+        "allowed": false,
+        "status": "QUARANTINED",
+        "reason_codes": [
+          "INSPECTION_WINDOW_EXPIRED"
+        ],
+        "matched_cert_id": null,
+        "eval_utc": "2026-12-08T08:00:00Z",
+        "config_hash": "67eb32a86acf498bc26f3958662d3d3beffdb689a0a1c848af9efb567a6b369f",
+        "overlap_pairs": [],
+        "cache_hit": false
+      },
+      "current_allowed": false,
+      "current_reason_codes": [
+        "ORDER_GRADE_REQUIREMENT_NOT_MET",
+        "ORDER_MIN_VOLUME_NOT_MET",
+        "INSPECTION_WINDOW_EXPIRED"
+      ],
+      "acceptance_recheck": {
+        "at_utc": "2026-12-01T08:00:00Z",
+        "baseline_gate_verdict": {
+          "tank_id": "DEWAR-AR-105",
+          "allowed": false,
+          "status": "QUARANTINED",
+          "reason_codes": [
+            "INSPECTION_WINDOW_EXPIRED"
+          ],
+          "matched_cert_id": null,
+          "eval_utc": "2026-12-01T08:00:00Z",
+          "config_hash": "67eb32a86acf498bc26f3958662d3d3beffdb689a0a1c848af9efb567a6b369f",
+          "overlap_pairs": [],
+          "cache_hit": false
+        },
+        "revocation_overlay": [],
+        "allowed": false,
+        "reason_codes": [
+          "INSPECTION_WINDOW_EXPIRED"
+        ],
+        "retroactive_revocation_applied": false
+      },
+      "revocation_records": [],
+      "eligible_for_fine_schedule": false,
+      "exclusion_reason_codes": [
+        "ORDER_GRADE_REQUIREMENT_NOT_MET",
+        "ORDER_MIN_VOLUME_NOT_MET",
+        "INSPECTION_WINDOW_EXPIRED"
+      ],
+      "fused_recall_score": null,
+      "debiased_score": null,
+      "calibrated_prob": null,
+      "fine_rank": null,
+      "roster_rank": null,
+      "selected_for_roster": false
+    },
+    {
+      "tank_id": "DEWAR-AR-106",
+      "order_id": "TR-20261208-CZA-01",
+      "material_fingerprint": "23d166a9686c2c19",
+      "grade": "6N",
+      "volume_m3": 11.0,
+      "pressure_mpa": 1.72,
+      "home_bay": "CZ-Bay-C",
+      "pressure_basis": {
+        "workstation_id": "WS-CZA-A1",
+        "bay_id": "CZ-Bay-A",
+        "basis_ref": "CZ-ARGON-WS-CZA-A1-2026.11",
+        "window_mpa": [
+          1.45,
+          1.8
+        ],
+        "target_pressure_mpa": 1.6,
+        "pressure_mpa": 1.72,
+        "delta_to_target_mpa": 0.12,
+        "margin_to_min_mpa": 0.27,
+        "margin_to_max_mpa": 0.08,
+        "within_connection_window": true
+      },
+      "hard_reason_codes": [],
+      "gate_current": {
+        "tank_id": "DEWAR-AR-106",
+        "allowed": true,
+        "status": "PERMITTED",
+        "reason_codes": [],
+        "matched_cert_id": "INSP-106-A",
+        "eval_utc": "2026-12-08T08:00:00Z",
+        "config_hash": "67eb32a86acf498bc26f3958662d3d3beffdb689a0a1c848af9efb567a6b369f",
+        "overlap_pairs": [],
+        "cache_hit": false
+      },
+      "current_allowed": true,
+      "current_reason_codes": [],
+      "acceptance_recheck": {
+        "at_utc": "2026-12-01T08:00:00Z",
+        "baseline_gate_verdict": {
+          "tank_id": "DEWAR-AR-106",
+          "allowed": true,
+          "status": "PERMITTED",
+          "reason_codes": [],
+          "matched_cert_id": "INSP-106-A",
+          "eval_utc": "2026-12-01T08:00:00Z",
+          "config_hash": "67eb32a86acf498bc26f3958662d3d3beffdb689a0a1c848af9efb567a6b369f",
+          "overlap_pairs": [],
+          "cache_hit": false
+        },
+        "revocation_overlay": [],
+        "allowed": true,
+        "reason_codes": [],
+        "retroactive_revocation_applied": false
+      },
+      "revocation_records": [],
+      "eligible_for_fine_schedule": true,
+      "exclusion_reason_codes": [],
+      "fused_recall_score": 0.20131609,
+      "debiased_score": 0.4103278,
+      "calibrated_prob": 0.23370745,
+      "fine_rank": 3,
+      "roster_rank": 3,
+      "selected_for_roster": true
+    },
+    {
+      "tank_id": "DEWAR-AR-107",
+      "order_id": "TR-20261208-CZA-01",
+      "material_fingerprint": "23d166a9686c2c19",
+      "grade": "5.5N",
+      "volume_m3": 10.5,
+      "pressure_mpa": 1.62,
+      "home_bay": "CZ-Bay-C",
+      "pressure_basis": {
+        "workstation_id": "WS-CZA-A1",
+        "bay_id": "CZ-Bay-A",
+        "basis_ref": "CZ-ARGON-WS-CZA-A1-2026.11",
+        "window_mpa": [
+          1.45,
+          1.8
+        ],
+        "target_pressure_mpa": 1.6,
+        "pressure_mpa": 1.62,
+        "delta_to_target_mpa": 0.02,
+        "margin_to_min_mpa": 0.17,
+        "margin_to_max_mpa": 0.18,
+        "within_connection_window": true
+      },
+      "hard_reason_codes": [
+        "ORDER_GRADE_REQUIREMENT_NOT_MET"
+      ],
+      "gate_current": {
+        "tank_id": "DEWAR-AR-107",
+        "allowed": false,
+        "status": "QUARANTINED",
+        "reason_codes": [
+          "IMPURITY_N2_EXCEEDED"
+        ],
+        "matched_cert_id": "INSP-107-A",
+        "eval_utc": "2026-12-08T08:00:00Z",
+        "config_hash": "67eb32a86acf498bc26f3958662d3d3beffdb689a0a1c848af9efb567a6b369f",
+        "overlap_pairs": [],
+        "cache_hit": false
+      },
+      "current_allowed": false,
+      "current_reason_codes": [
+        "ORDER_GRADE_REQUIREMENT_NOT_MET",
+        "IMPURITY_N2_EXCEEDED"
+      ],
+      "acceptance_recheck": {
+        "at_utc": "2026-12-01T08:00:00Z",
+        "baseline_gate_verdict": {
+          "tank_id": "DEWAR-AR-107",
+          "allowed": false,
+          "status": "QUARANTINED",
+          "reason_codes": [
+            "IMPURITY_N2_EXCEEDED"
+          ],
+          "matched_cert_id": "INSP-107-A",
+          "eval_utc": "2026-12-01T08:00:00Z",
+          "config_hash": "67eb32a86acf498bc26f3958662d3d3beffdb689a0a1c848af9efb567a6b369f",
+          "overlap_pairs": [],
+          "cache_hit": false
+        },
+        "revocation_overlay": [],
+        "allowed": false,
+        "reason_codes": [
+          "IMPURITY_N2_EXCEEDED"
+        ],
+        "retroactive_revocation_applied": false
+      },
+      "revocation_records": [],
+      "eligible_for_fine_schedule": false,
+      "exclusion_reason_codes": [
+        "ORDER_GRADE_REQUIREMENT_NOT_MET",
+        "IMPURITY_N2_EXCEEDED"
+      ],
+      "fused_recall_score": null,
+      "debiased_score": null,
+      "calibrated_prob": null,
+      "fine_rank": null,
+      "roster_rank": null,
+      "selected_for_roster": false
+    },
+    {
+      "tank_id": "DEWAR-AR-108",
+      "order_id": "TR-20261208-CZA-01",
+      "material_fingerprint": "23d166a9686c2c19",
+      "grade": "6N",
+      "volume_m3": 13.0,
+      "pressure_mpa": 1.68,
+      "home_bay": "CZ-Bay-A",
+      "pressure_basis": {
+        "workstation_id": "WS-CZA-A1",
+        "bay_id": "CZ-Bay-A",
+        "basis_ref": "CZ-ARGON-WS-CZA-A1-2026.11",
+        "window_mpa": [
+          1.45,
+          1.8
+        ],
+        "target_pressure_mpa": 1.6,
+        "pressure_mpa": 1.68,
+        "delta_to_target_mpa": 0.08,
+        "margin_to_min_mpa": 0.23,
+        "margin_to_max_mpa": 0.12,
+        "within_connection_window": true
+      },
+      "hard_reason_codes": [],
+      "gate_current": {
+        "tank_id": "DEWAR-AR-108",
+        "allowed": false,
+        "status": "QUARANTINED",
+        "reason_codes": [
+          "OVERLAP_INSPECTION_CONFLICT"
+        ],
+        "matched_cert_id": "INSP-108-A",
+        "eval_utc": "2026-12-08T08:00:00Z",
+        "config_hash": "67eb32a86acf498bc26f3958662d3d3beffdb689a0a1c848af9efb567a6b369f",
+        "overlap_pairs": [
+          [
+            "INSP-108-A",
+            "INSP-108-B"
+          ]
+        ],
+        "cache_hit": false
+      },
+      "current_allowed": false,
+      "current_reason_codes": [
+        "OVERLAP_INSPECTION_CONFLICT"
+      ],
+      "acceptance_recheck": {
+        "at_utc": "2026-12-01T08:00:00Z",
+        "baseline_gate_verdict": {
+          "tank_id": "DEWAR-AR-108",
+          "allowed": false,
+          "status": "QUARANTINED",
+          "reason_codes": [
+            "OVERLAP_INSPECTION_CONFLICT"
+          ],
+          "matched_cert_id": "INSP-108-A",
+          "eval_utc": "2026-12-01T08:00:00Z",
+          "config_hash": "67eb32a86acf498bc26f3958662d3d3beffdb689a0a1c848af9efb567a6b369f",
+          "overlap_pairs": [
+            [
+              "INSP-108-A",
+              "INSP-108-B"
+            ]
+          ],
+          "cache_hit": false
+        },
+        "revocation_overlay": [],
+        "allowed": false,
+        "reason_codes": [
+          "OVERLAP_INSPECTION_CONFLICT"
+        ],
+        "retroactive_revocation_applied": false
+      },
+      "revocation_records": [],
+      "eligible_for_fine_schedule": false,
+      "exclusion_reason_codes": [
+        "OVERLAP_INSPECTION_CONFLICT"
+      ],
+      "fused_recall_score": null,
+      "debiased_score": null,
+      "calibrated_prob": null,
+      "fine_rank": null,
+      "roster_rank": null,
+      "selected_for_roster": false
+    },
+    {
+      "tank_id": "DEWAR-TR-201",
+      "order_id": "TR-20261208-CZA-01",
+      "material_fingerprint": "23d166a9686c2c19",
+      "grade": "6N",
+      "volume_m3": 12.0,
+      "pressure_mpa": 1.66,
+      "home_bay": "CZ-Bay-A",
+      "pressure_basis": {
+        "workstation_id": "WS-CZA-A1",
+        "bay_id": "CZ-Bay-A",
+        "basis_ref": "CZ-ARGON-WS-CZA-A1-2026.11",
+        "window_mpa": [
+          1.45,
+          1.8
+        ],
+        "target_pressure_mpa": 1.6,
+        "pressure_mpa": 1.66,
+        "delta_to_target_mpa": 0.06,
+        "margin_to_min_mpa": 0.21,
+        "margin_to_max_mpa": 0.14,
+        "within_connection_window": true
+      },
+      "hard_reason_codes": [],
+      "gate_current": {
+        "tank_id": "DEWAR-TR-201",
+        "allowed": true,
+        "status": "PERMITTED",
+        "reason_codes": [],
+        "matched_cert_id": "INSP-TR201-A",
+        "eval_utc": "2026-12-08T08:00:00Z",
+        "config_hash": "67eb32a86acf498bc26f3958662d3d3beffdb689a0a1c848af9efb567a6b369f",
+        "overlap_pairs": [],
+        "cache_hit": false
+      },
+      "current_allowed": true,
+      "current_reason_codes": [],
+      "acceptance_recheck": {
+        "at_utc": "2026-12-01T08:00:00Z",
+        "baseline_gate_verdict": {
+          "tank_id": "DEWAR-TR-201",
+          "allowed": true,
+          "status": "PERMITTED",
+          "reason_codes": [],
+          "matched_cert_id": "INSP-TR201-A",
+          "eval_utc": "2026-12-01T08:00:00Z",
+          "config_hash": "67eb32a86acf498bc26f3958662d3d3beffdb689a0a1c848af9efb567a6b369f",
+          "overlap_pairs": [],
+          "cache_hit": false
+        },
+        "revocation_overlay": [],
+        "allowed": true,
+        "reason_codes": [],
+        "retroactive_revocation_applied": false
+      },
+      "revocation_records": [],
+      "eligible_for_fine_schedule": true,
+      "exclusion_reason_codes": [],
+      "fused_recall_score": 0.84480485,
+      "debiased_score": 0.66821845,
+      "calibrated_prob": 0.30246354,
+      "fine_rank": 2,
+      "roster_rank": 2,
+      "selected_for_roster": true
+    },
+    {
+      "tank_id": "DEWAR-TR-202",
+      "order_id": "TR-20261208-CZA-01",
+      "material_fingerprint": "23d166a9686c2c19",
+      "grade": "6N",
+      "volume_m3": 11.5,
+      "pressure_mpa": 2.05,
+      "home_bay": "CZ-Bay-A",
+      "pressure_basis": {
+        "workstation_id": "WS-CZA-A1",
+        "bay_id": "CZ-Bay-A",
+        "basis_ref": "CZ-ARGON-WS-CZA-A1-2026.11",
+        "window_mpa": [
+          1.45,
+          1.8
+        ],
+        "target_pressure_mpa": 1.6,
+        "pressure_mpa": 2.05,
+        "delta_to_target_mpa": 0.45,
+        "margin_to_min_mpa": 0.6,
+        "margin_to_max_mpa": -0.25,
+        "within_connection_window": false
+      },
+      "hard_reason_codes": [
+        "WORKSTATION_PRESSURE_NOT_CONNECTABLE"
+      ],
+      "gate_current": {
+        "tank_id": "DEWAR-TR-202",
+        "allowed": true,
+        "status": "PERMITTED",
+        "reason_codes": [],
+        "matched_cert_id": "INSP-TR202-A",
+        "eval_utc": "2026-12-08T08:00:00Z",
+        "config_hash": "67eb32a86acf498bc26f3958662d3d3beffdb689a0a1c848af9efb567a6b369f",
+        "overlap_pairs": [],
+        "cache_hit": false
+      },
+      "current_allowed": false,
+      "current_reason_codes": [
+        "WORKSTATION_PRESSURE_NOT_CONNECTABLE"
+      ],
+      "acceptance_recheck": {
+        "at_utc": "2026-12-01T08:00:00Z",
+        "baseline_gate_verdict": {
+          "tank_id": "DEWAR-TR-202",
+          "allowed": true,
+          "status": "PERMITTED",
+          "reason_codes": [],
+          "matched_cert_id": "INSP-TR202-A",
+          "eval_utc": "2026-12-01T08:00:00Z",
+          "config_hash": "67eb32a86acf498bc26f3958662d3d3beffdb689a0a1c848af9efb567a6b369f",
+          "overlap_pairs": [],
+          "cache_hit": false
+        },
+        "revocation_overlay": [],
+        "allowed": true,
+        "reason_codes": [],
+        "retroactive_revocation_applied": false
+      },
+      "revocation_records": [],
+      "eligible_for_fine_schedule": false,
+      "exclusion_reason_codes": [
+        "WORKSTATION_PRESSURE_NOT_CONNECTABLE"
+      ],
+      "fused_recall_score": null,
+      "debiased_score": null,
+      "calibrated_prob": null,
+      "fine_rank": null,
+      "roster_rank": null,
+      "selected_for_roster": false
+    },
+    {
+      "tank_id": "DEWAR-TR-203",
+      "order_id": "TR-20261208-CZA-01",
+      "material_fingerprint": "23d166a9686c2c19",
+      "grade": "5.5N",
+      "volume_m3": 14.0,
+      "pressure_mpa": 1.61,
+      "home_bay": "CZ-Bay-A",
+      "pressure_basis": {
+        "workstation_id": "WS-CZA-A1",
+        "bay_id": "CZ-Bay-A",
+        "basis_ref": "CZ-ARGON-WS-CZA-A1-2026.11",
+        "window_mpa": [
+          1.45,
+          1.8
+        ],
+        "target_pressure_mpa": 1.6,
+        "pressure_mpa": 1.61,
+        "delta_to_target_mpa": 0.01,
+        "margin_to_min_mpa": 0.16,
+        "margin_to_max_mpa": 0.19,
+        "within_connection_window": true
+      },
+      "hard_reason_codes": [
+        "ORDER_GRADE_REQUIREMENT_NOT_MET"
+      ],
+      "gate_current": {
+        "tank_id": "DEWAR-TR-203",
+        "allowed": true,
+        "status": "PERMITTED",
+        "reason_codes": [],
+        "matched_cert_id": "INSP-TR203-A",
+        "eval_utc": "2026-12-08T08:00:00Z",
+        "config_hash": "67eb32a86acf498bc26f3958662d3d3beffdb689a0a1c848af9efb567a6b369f",
+        "overlap_pairs": [],
+        "cache_hit": false
+      },
+      "current_allowed": false,
+      "current_reason_codes": [
+        "ORDER_GRADE_REQUIREMENT_NOT_MET"
+      ],
+      "acceptance_recheck": {
+        "at_utc": "2026-12-01T08:00:00Z",
+        "baseline_gate_verdict": {
+          "tank_id": "DEWAR-TR-203",
+          "allowed": true,
+          "status": "PERMITTED",
+          "reason_codes": [],
+          "matched_cert_id": "INSP-TR203-A",
+          "eval_utc": "2026-12-01T08:00:00Z",
+          "config_hash": "67eb32a86acf498bc26f3958662d3d3beffdb689a0a1c848af9efb567a6b369f",
+          "overlap_pairs": [],
+          "cache_hit": false
+        },
+        "revocation_overlay": [],
+        "allowed": true,
+        "reason_codes": [],
+        "retroactive_revocation_applied": false
+      },
+      "revocation_records": [],
+      "eligible_for_fine_schedule": false,
+      "exclusion_reason_codes": [
+        "ORDER_GRADE_REQUIREMENT_NOT_MET"
+      ],
+      "fused_recall_score": null,
+      "debiased_score": null,
+      "calibrated_prob": null,
+      "fine_rank": null,
+      "roster_rank": null,
+      "selected_for_roster": false
+    },
+    {
+      "tank_id": "DEWAR-TR-204",
+      "order_id": "TR-20261208-CZA-01",
+      "material_fingerprint": "23d166a9686c2c19",
+      "grade": "6N",
+      "volume_m3": 8.6,
+      "pressure_mpa": 1.62,
+      "home_bay": "CZ-Bay-A",
+      "pressure_basis": {
+        "workstation_id": "WS-CZA-A1",
+        "bay_id": "CZ-Bay-A",
+        "basis_ref": "CZ-ARGON-WS-CZA-A1-2026.11",
+        "window_mpa": [
+          1.45,
+          1.8
+        ],
+        "target_pressure_mpa": 1.6,
+        "pressure_mpa": 1.62,
+        "delta_to_target_mpa": 0.02,
+        "margin_to_min_mpa": 0.17,
+        "margin_to_max_mpa": 0.18,
+        "within_connection_window": true
+      },
+      "hard_reason_codes": [
+        "ORDER_MIN_VOLUME_NOT_MET"
+      ],
+      "gate_current": {
+        "tank_id": "DEWAR-TR-204",
+        "allowed": true,
+        "status": "PERMITTED",
+        "reason_codes": [],
+        "matched_cert_id": "INSP-TR204-A",
+        "eval_utc": "2026-12-08T08:00:00Z",
+        "config_hash": "67eb32a86acf498bc26f3958662d3d3beffdb689a0a1c848af9efb567a6b369f",
+        "overlap_pairs": [],
+        "cache_hit": false
+      },
+      "current_allowed": false,
+      "current_reason_codes": [
+        "ORDER_MIN_VOLUME_NOT_MET"
+      ],
+      "acceptance_recheck": {
+        "at_utc": "2026-12-01T08:00:00Z",
+        "baseline_gate_verdict": {
+          "tank_id": "DEWAR-TR-204",
+          "allowed": true,
+          "status": "PERMITTED",
+          "reason_codes": [],
+          "matched_cert_id": "INSP-TR204-A",
+          "eval_utc": "2026-12-01T08:00:00Z",
+          "config_hash": "67eb32a86acf498bc26f3958662d3d3beffdb689a0a1c848af9efb567a6b369f",
+          "overlap_pairs": [],
+          "cache_hit": false
+        },
+        "revocation_overlay": [],
+        "allowed": true,
+        "reason_codes": [],
+        "retroactive_revocation_applied": false
+      },
+      "revocation_records": [],
+      "eligible_for_fine_schedule": false,
+      "exclusion_reason_codes": [
+        "ORDER_MIN_VOLUME_NOT_MET"
+      ],
+      "fused_recall_score": null,
+      "debiased_score": null,
+      "calibrated_prob": null,
+      "fine_rank": null,
+      "roster_rank": null,
+      "selected_for_roster": false
+    }
+  ]
+}

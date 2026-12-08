@@ -1,0 +1,155 @@
+{
+  "bundle_id": "TR-BUNDLE-20261208-CZ",
+  "schema": "cryo_argon_transfer_bundle.v1",
+  "description": "2026-12-08 液氩调拨入口→单晶炉区精排裁定分片。主调拨单 TR-20261208-CZA-01 携带晚到的 INSP-101-A 证书撤回记录；并发核验单 TR-20261208-CZA-02 对同一槽罐 DEWAR-AR-101 使用本单干净资料。两单结果按各自资料独立裁定。",
+  "adjudication_time_utc": "2026-12-08T08:00:00Z",
+  "workstations_path": "configs/transfer_workstations.json",
+  "seed_tanks_path": "configs/cryo_tanks_seed.json",
+  "orders": [
+    {
+      "order_id": "TR-20261208-CZA-01",
+      "order_no": "DY-ARGON-20261208-01",
+      "title": "CZ-Bay-A 拉晶复投高纯液氩调拨单（2026-12-08 早班）",
+      "primary": true,
+      "entry": "liquid_argon_transfer_desk",
+      "target_bay": "CZ-Bay-A",
+      "workstation_id": "WS-CZA-A1",
+      "acceptance_time_utc": "2026-12-01T08:00:00Z",
+      "adjudication_time_utc": "2026-12-08T08:00:00Z",
+      "top_k": 5,
+      "tank_source": "seed",
+      "requirement": {
+        "raw_query": "6N液氩 O2<=0.5ppm N2<=1.2ppm H2O<=0.8ppm 1.6MPa CZ-Bay-A VOL>=10m3",
+        "required_grade": "6N",
+        "min_volume_m3": 10.0,
+        "target_pressure_mpa": 1.60,
+        "max_o2_ppm": 0.5,
+        "max_n2_ppm": 1.2,
+        "max_h2o_ppm": 0.8
+      },
+      "extra_tanks": [
+        {
+          "tank_id": "DEWAR-TR-201",
+          "serial_no": "PV-2026-201",
+          "grade": "6N",
+          "o2_ppm": 0.21,
+          "n2_ppm": 0.52,
+          "h2o_ppm": 0.28,
+          "pressure_mpa": 1.66,
+          "jacket_vacuum_pa": 0.07,
+          "volume_m3": "12.0",
+          "boiloff_rate_pct_day": 0.16,
+          "route_distance_km": 1.0,
+          "home_bay": "CZ-Bay-A",
+          "historical_slot": 2,
+          "exposure_propensity": 0.88,
+          "historical_ctr": 0.89,
+          "note": "压力1.66贴近工艺目标1.60（偏差+0.06）：±0.04卡死目标会漏，工位窗口[1.45,1.80]确认可接入",
+          "inspections": [
+            {"cert_id": "INSP-TR201-A", "valid_from_utc": "2026-02-01T00:00:00Z", "valid_until_utc": "2027-02-01T00:00:00Z"}
+          ]
+        },
+        {
+          "tank_id": "DEWAR-TR-202",
+          "serial_no": "PV-2026-202",
+          "grade": "6N",
+          "o2_ppm": 0.30,
+          "n2_ppm": 0.70,
+          "h2o_ppm": 0.40,
+          "pressure_mpa": 2.05,
+          "jacket_vacuum_pa": 0.12,
+          "volume_m3": "11.5",
+          "boiloff_rate_pct_day": 0.20,
+          "route_distance_km": 1.3,
+          "home_bay": "CZ-Bay-A",
+          "historical_slot": 4,
+          "exposure_propensity": 0.40,
+          "historical_ctr": 0.80,
+          "note": "压力2.05落在全厂政策安全带[0.6,2.8]内、却超出WS-CZA-A1接入窗口上限1.80：放宽口径会让炉区接不上",
+          "inspections": [
+            {"cert_id": "INSP-TR202-A", "valid_from_utc": "2026-03-01T00:00:00Z", "valid_until_utc": "2027-03-01T00:00:00Z"}
+          ]
+        },
+        {
+          "tank_id": "DEWAR-TR-203",
+          "serial_no": "PV-2026-203",
+          "grade": "5.5N",
+          "o2_ppm": 0.19,
+          "n2_ppm": 0.48,
+          "h2o_ppm": 0.24,
+          "pressure_mpa": 1.61,
+          "jacket_vacuum_pa": 0.05,
+          "volume_m3": "14.0",
+          "boiloff_rate_pct_day": 0.12,
+          "route_distance_km": 0.5,
+          "home_bay": "CZ-Bay-A",
+          "historical_slot": 1,
+          "exposure_propensity": 0.95,
+          "historical_ctr": 0.95,
+          "note": "纯度/运距/蒸发/液量全通道最优、融合分最高，但工艺单明确要求6N，品级不达标一律不得入选",
+          "inspections": [
+            {"cert_id": "INSP-TR203-A", "valid_from_utc": "2026-01-15T00:00:00Z", "valid_until_utc": "2027-01-15T00:00:00Z"}
+          ]
+        },
+        {
+          "tank_id": "DEWAR-TR-204",
+          "serial_no": "PV-2026-204",
+          "grade": "6N",
+          "o2_ppm": 0.24,
+          "n2_ppm": 0.60,
+          "h2o_ppm": 0.33,
+          "pressure_mpa": 1.62,
+          "jacket_vacuum_pa": 0.09,
+          "volume_m3": "8.6",
+          "boiloff_rate_pct_day": 0.18,
+          "route_distance_km": 0.9,
+          "home_bay": "CZ-Bay-A",
+          "historical_slot": 3,
+          "exposure_propensity": 0.70,
+          "historical_ctr": 0.85,
+          "note": "工艺单明确最小容积10m3，实测有效装液8.6m3不达标，分数再高也不能入选",
+          "inspections": [
+            {"cert_id": "INSP-TR204-A", "valid_from_utc": "2026-04-01T00:00:00Z", "valid_until_utc": "2027-04-01T00:00:00Z"}
+          ]
+        }
+      ],
+      "revocations": [
+        {
+          "revocation_id": "REV-20261207-INSP101A",
+          "cert_id": "INSP-101-A",
+          "tank_id": "DEWAR-AR-101",
+          "authority": "市特种设备检验检测院",
+          "reason": "INSP-101-A 年检结论所依据的铭牌参数与实物不符，撤回该压力容器检验合格凭证",
+          "effective_from_utc": "2026-12-05T00:00:00Z",
+          "received_at_utc": "2026-12-07T14:20:00Z",
+          "arrival_note": "撤回记录晚于原验收时点(2026-12-01)补录到调拨资料包；生效后复查原验收时点同样禁发"
+        }
+      ]
+    },
+    {
+      "order_id": "TR-20261208-CZA-02",
+      "order_no": "DY-ARGON-20261208-02",
+      "title": "CZ-Bay-A 同槽罐并发精排核验单（另一调度工位资料包）",
+      "primary": false,
+      "entry": "liquid_argon_transfer_desk",
+      "target_bay": "CZ-Bay-A",
+      "workstation_id": "WS-CZA-A1",
+      "acceptance_time_utc": "2026-12-01T08:00:00Z",
+      "adjudication_time_utc": "2026-12-08T08:00:00Z",
+      "top_k": 5,
+      "tank_source": "seed",
+      "requirement": {
+        "raw_query": "6N液氩 O2<=0.5ppm N2<=1.2ppm H2O<=0.8ppm 1.6MPa CZ-Bay-A VOL>=10m3",
+        "required_grade": "6N",
+        "min_volume_m3": 10.0,
+        "target_pressure_mpa": 1.60,
+        "max_o2_ppm": 0.5,
+        "max_n2_ppm": 1.2,
+        "max_h2o_ppm": 0.8
+      },
+      "extra_tanks": [],
+      "revocations": [],
+      "notes": "本单资料包不含 INSP-101-A 撤回记录；与主调拨单并发核验同一槽罐 DEWAR-AR-101，其精排结果只对应本单资料。"
+    }
+  ]
+}

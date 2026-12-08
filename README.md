@@ -46,6 +46,24 @@ PYTHONPATH=src python3 -m cryo_argon_recall.cli policy publish --expected-versio
 PYTHONPATH=src python3 -m cryo_argon_recall.cli eval --k 5
 ```
 
+### 液氩调拨入口：出具炉区可发运槽罐名单（精排裁定）
+
+```bash
+# 按调拨单分片裁定：工艺单品级/最小容积硬门槛 + 工位接入压力窗口 +
+# 晚到证书撤回溯及原验收时点禁发 + 多单并发按资料隔离；
+# 产物写入 output/（bundle JSON、主单 JSON、中文 Markdown 名单与禁发明细、CSV）
+PYTHONPATH=src python3 -m cryo_argon_recall.cli transfer-roster \
+  --manifest sample_data/transfer_dispatch_20261208.json --out-dir output
+
+# 单张调拨单 + 内联/指定工位接入依据
+PYTHONPATH=src python3 -m cryo_argon_recall.cli transfer-roster \
+  --order my_transfer_order.json --workstations configs/transfer_workstations.json \
+  --output output/my_roster.json
+```
+
+裁定口径与场景分片见 [docs/TRANSFER_DESK.md](docs/TRANSFER_DESK.md)；HTTP 等价入口为 `POST /api/transfer/roster`。
+2026-12-08 分片的主单 `TR-20261208-CZA-01` 裁定结果：可发运精排名单为 `DEWAR-AR-103`、`DEWAR-TR-201`、`DEWAR-AR-106`；`DEWAR-AR-101` 因晚到且已生效的证书撤回记录，在当前裁定与原验收时点（2026-12-01）复查中均禁发；并发单 `TR-20261208-CZA-02` 凭本单干净资料将同一槽罐排入精排，两单结果按各自资料指纹隔离。
+
 ### 启动 HTTP API 服务
 
 ```bash

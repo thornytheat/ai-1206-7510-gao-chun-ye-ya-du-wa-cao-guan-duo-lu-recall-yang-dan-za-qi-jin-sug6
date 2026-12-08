@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from datetime import datetime, timezone
-from typing import Iterable, Sequence
+from typing import Any, Iterable, Sequence
 
 from .contracts import (
     GateBatchSummary,
@@ -29,12 +29,36 @@ def format_utc_iso(dt: datetime) -> str:
     return dt.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+def tank_material_cache_key(tank: TankComplianceInput) -> tuple[Any, ...]:
+    """Canonical fingerprint of the tank materials that determine a verdict.
+
+    The cache is shared across concurrent orders that may verify the same
+    ``tank_id`` with different telemetry or certificate packets. Keying only
+    on ``tank_id`` + evaluation time could serve order A's verdict to order B;
+    the full verdict-relevant material tuple prevents that cross-order reuse.
+    """
+    cert_key = tuple(
+        sorted(
+            (str(cert.cert_id), str(cert.valid_from_utc), str(cert.valid_until_utc))
+            for cert in tank.inspections
+        )
+    )
+    return (
+        float(tank.o2_ppm),
+        float(tank.n2_ppm),
+        float(tank.h2o_ppm),
+        float(tank.pressure_mpa),
+        float(tank.jacket_vacuum_pa),
+        cert_key,
+    )
+
+
 class ImpurityPermitGateService:
     """Evaluates half-open UTC vessel inspection validity and O2/N2/H2O ppm exceedance blocks."""
 
     def __init__(self, active_config_hash: str = "init") -> None:
         self.active_config_hash = active_config_hash
-        self._cache: dict[tuple[str, str, str, float, float, float], GateVerdict] = {}
+        self._cache: dict[tuple[Any, ...], GateVerdict] = {}
         self.invalidation_count = 0
 
     def invalidate_cache(self, new_config_hash: str) -> int:
@@ -95,7 +119,15 @@ class ImpurityPermitGateService:
         eff_n2 = min(limits.max_n2_ppm, req_n2_limit) if req_n2_limit is not None else limits.max_n2_ppm
         eff_h2o = min(limits.max_h2o_ppm, req_h2o_limit) if req_h2o_limit is not None else limits.max_h2o_ppm
 
-        cache_key = (limits.config_hash, tank.tank_id, eval_iso, eff_o2, eff_n2, eff_h2o)
+        cache_key = (
+            limits.config_hash,
+            tank.tank_id,
+            eval_iso,
+            eff_o2,
+            eff_n2,
+            eff_h2o,
+            tank_material_cache_key(tank),
+        )
         cached = self._cache.get(cache_key)
         if cached is not None:
             return GateVerdict(

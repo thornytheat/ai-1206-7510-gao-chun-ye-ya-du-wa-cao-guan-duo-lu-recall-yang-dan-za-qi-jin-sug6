@@ -7,7 +7,7 @@ from .contracts import (
     PolicyLimits,
     TankComplianceInput,
 )
-from .service import ImpurityPermitGateService, normalize_iso_to_utc
+from .service import ImpurityPermitGateService, format_utc_iso, normalize_iso_to_utc
 
 __all__ = [
     "GateBatchSummary",
@@ -16,5 +16,6 @@ __all__ = [
     "InspectionCertificate",
     "PolicyLimits",
     "TankComplianceInput",
+    "format_utc_iso",
     "normalize_iso_to_utc",
 ]

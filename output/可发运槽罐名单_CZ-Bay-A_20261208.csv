@@ -1,0 +1,4 @@
+﻿roster_rank,fine_rank,tank_id,order_id,material_fingerprint,grade,volume_m3,pressure_mpa,pressure_target_mpa,pressure_delta_to_target_mpa,workstation_window_min_mpa,workstation_window_max_mpa,pressure_within_workstation,home_bay,target_bay,cross_bay_transfer,fused_recall_score,debiased_score,calibrated_prob,matched_cert_id
+1,1,DEWAR-AR-103,TR-20261208-CZA-01,23d166a9686c2c19,6N,15.0,1.8,1.6,0.2,1.45,1.8,1,CZ-Bay-B,CZ-Bay-A,1,0.87276027,1.09577366,0.46382901,INSP-103-A
+2,2,DEWAR-TR-201,TR-20261208-CZA-01,23d166a9686c2c19,6N,12.0,1.66,1.6,0.06,1.45,1.8,1,CZ-Bay-A,CZ-Bay-A,0,0.84480485,0.66821845,0.30246354,INSP-TR201-A
+3,3,DEWAR-AR-106,TR-20261208-CZA-01,23d166a9686c2c19,6N,11.0,1.72,1.6,0.12,1.45,1.8,1,CZ-Bay-C,CZ-Bay-A,1,0.20131609,0.41032780,0.23370745,INSP-106-A

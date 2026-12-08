@@ -65,3 +65,17 @@ $$\text{RRF}(t) = \sum_{c=1}^{3} \frac{w_c}{k_{\text{rrf}} + r_c(t)}, \quad k_{\
 | `STALE_VERSION_CONFLICT` | `argon_policy_vault` | 发布/回滚携带的 `expected_version` 与库内当前版本号不一致 |
 | `LEDGER_HASH_MISMATCH` | `cryo_audit_ledger` | 台账链式 SHA-256 校验失败 |
 | `STORAGE_MEMORY_FALLBACK` | `permit_wal_db` | SQLite 路径不可写或被阻断时自动回退内存模式 |
+| `ORDER_GRADE_REQUIREMENT_NOT_MET` | `transfer_desk` | 工艺单显式要求的品级序数低于槽罐品级（硬门槛，先于评分） |
+| `ORDER_MIN_VOLUME_NOT_MET` | `transfer_desk` | 工艺单显式要求的最小有效容积大于槽罐装液量（硬门槛，先于评分） |
+| `WORKSTATION_PRESSURE_NOT_CONNECTABLE` | `transfer_desk` | 槽罐压力落在目标工位登记的接入压力闭区间之外（工位接入依据，而非工艺目标紧带或政策安全带） |
+| `CERTIFICATE_REVOKED` | `transfer_desk` | 本单资料包中已生效的证书撤回记录命中该罐年检证；当前裁定与原验收时点复查均禁发（溯及效力） |
+| `REVOCATION_NOT_YET_EFFECTIVE` | `transfer_desk` | 撤回记录生效时间晚于裁定时点，仅作提示不拦截 |
+| `WORKSTATION_BASIS_NOT_FOUND` | `transfer_desk` | 调拨单目标工位/炉区缺少可用的接入压力依据，拒绝放宽裁定 |
+
+## 4. 调拨裁定入口的按单隔离契约 (`transfer_desk`)
+
+- 每张调拨单 `TransferOrder` 持有独立资料包（工艺要求、槽罐台账快照、撤回记录、验收/裁定时点），结果携带 `order_id` 与资料指纹 `fingerprint = SHA-256(canonical(order materials + workstation basis))[:16]`。
+- 压力准入以工位窗口 `[inlet_pressure_min_mpa, inlet_pressure_max_mpa]` 闭区间为准；工艺目标压力仅用于通道打分与排序贴近度。
+- 品级/最小容积为显式硬门槛，在三路融合与 IPS 重排之前剔除。
+- 撤回语义：`adjudication_time >= effective_from_utc` 时撤回生效；对 `acceptance_time_utc` 的复查在门禁基线之上叠加 `CERTIFICATE_REVOKED`，终态为禁发。
+- 并发：`adjudicate_order` 使用订单私有的 lexer/gate/ranker；共享门禁缓存键包含槽罐材料指纹（遥测与证书三元组），同一 `tank_id` 的不同订单资料不会复用彼此裁定。

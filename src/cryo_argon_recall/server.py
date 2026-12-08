@@ -20,6 +20,11 @@ from .impurity_permit_gate import PolicyLimits
 from .permit_wal_db import StalePolicyVersionError
 from .pipeline import CryoArgonOrchestrator
 from .tank_quota_alloc import BayDemandSpec, QuotaAllocationError
+from .transfer_desk import (
+    TransferDeskService,
+    TransferOrder,
+    WorkstationRegistry,
+)
 from .vapor_ips_ranker import BatchScoreItem, RankCandidateInput
 
 ROUTE_MANIFEST: list[dict[str, str]] = [
@@ -39,6 +44,7 @@ ROUTE_MANIFEST: list[dict[str, str]] = [
     {"method": "POST", "path": "/api/ledger/export", "summary": "Atomically export ledger JSON snapshot"},
     {"method": "POST", "path": "/api/eval/run", "summary": "Run offline MRR/NDCG@k/Recall@k evaluation"},
     {"method": "POST", "path": "/api/dispatch/recommend", "summary": "Run full end-to-end recall and quarantine pipeline"},
+    {"method": "POST", "path": "/api/transfer/roster", "summary": "Transfer-desk adjudication: hard grade/volume gates, workstation pressure basis, revocation recheck, per-order isolated roster"},
 ]
 
 
@@ -164,6 +170,8 @@ class CryoArgonRequestHandler(BaseHTTPRequestHandler):
                 self._handle_eval(body)
             elif path == "/api/dispatch/recommend":
                 self._handle_dispatch(body)
+            elif path == "/api/transfer/roster":
+                self._handle_transfer_roster(body)
             else:
                 self._send_json(
                     HTTPStatus.NOT_FOUND,
@@ -344,6 +352,31 @@ class CryoArgonRequestHandler(BaseHTTPRequestHandler):
             bays_override=body.get("bays"),
         )
         self._send_json(HTTPStatus.OK, res)
+
+    def _handle_transfer_roster(self, body: dict[str, Any]) -> None:
+        """Adjudicate one transfer order packet via the transfer desk.
+
+        Body is either the order object itself or ``{"order": {...},
+        "workstations": [...]}``. Workstation basis may be supplied inline;
+        otherwise the shipped ``configs/transfer_workstations.json`` registry
+        is used.
+        """
+        order_raw = body.get("order", body)
+        if not isinstance(order_raw, dict) or "order_id" not in order_raw:
+            raise ApiBadRequestError("MISSING_ORDER", "transfer order object with 'order_id' is required")
+        ws_raw = body.get("workstations")
+        if ws_raw is not None:
+            if not isinstance(ws_raw, list):
+                raise ApiBadRequestError("INVALID_WORKSTATIONS", "'workstations' must be a list")
+            registry = WorkstationRegistry.from_dicts(ws_raw)
+        else:
+            registry = WorkstationRegistry.from_config_file(
+                Path(__file__).resolve().parents[2] / "configs" / "transfer_workstations.json"
+            )
+        order = TransferOrder.from_dict(order_raw)
+        desk = TransferDeskService(policy=self._orch.vault.get_active_policy())
+        result = desk.adjudicate_order(order, registry)
+        self._send_json(HTTPStatus.OK, {"ok": True, "transfer_roster": result.to_dict()})
 
 
 def main(argv: list[str] | None = None) -> int:
